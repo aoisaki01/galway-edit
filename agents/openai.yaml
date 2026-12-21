@@ -1,0 +1,4 @@
+interface:
+  display_name: "Galway Edit"
+  short_description: "Edit video talking head dengan gaya dokumenter Galway"
+  default_prompt: "Gunakan $galway-edit untuk mengedit video ini mengikuti narasi dan render tanpa GUI."

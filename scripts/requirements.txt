@@ -1,0 +1,5 @@
+numpy==2.2.6
+opencv-python-headless==4.14.0.94
+scipy==1.17.0
+skia-python==144.1
+soundfile==0.14.0

@@ -1,0 +1,182 @@
+{
+  "colors": {
+    "black": "101013",
+    "ink": "272425",
+    "red": "d70826",
+    "bright": "ee0b2e",
+    "yellow": "fff22f",
+    "aqua": "b4f7e8",
+    "lime": "c4f446",
+    "white": "fffefa",
+    "grey": "747375",
+    "green": "198456",
+    "blue": "2855bb"
+  },
+  "fonts": {
+    "b": ["Pragmatica Bold.ttf", "arialbd.ttf", "Arial Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "h": ["Pragmatica Black Regular.ttf", "ariblk.ttf", "Arial Black.ttf", "DejaVuSans-Bold.ttf"],
+    "m": ["Pragmatica.ttf", "arial.ttf", "Arial.ttf", "DejaVuSans.ttf"],
+    "i": [
+      "Pragmatica Bold Italic.ttf",
+      "arialbi.ttf",
+      "Arial Bold Italic.ttf",
+      "DejaVuSans-BoldOblique.ttf",
+      "DejaVuSans-Bold.ttf"
+    ],
+    "s": ["georgiai.ttf", "Georgia Italic.ttf", "DejaVuSerif-Italic.ttf", "DejaVuSerif.ttf"],
+    "r": ["ROCKB.TTF", "georgiab.ttf", "Georgia Bold.ttf", "DejaVuSerif-Bold.ttf"],
+    "c": ["courbd.ttf", "Courier New Bold.ttf", "DejaVuSansMono-Bold.ttf"],
+    "a": ["arialbd.ttf", "Arial Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "p": ["segoeui.ttf", "Arial.ttf", "DejaVuSans.ttf"]
+  },
+  "grades": {"studio": [0.65, 1.105, 1.006, 0.924, -0.024], "cutaway": [0.76, 1.074, 1.03, 0.993, -0.019]},
+  "camera": {"zoom": [1.03, 1.11], "focus": [0.51, 0.16], "shade": 0.85},
+  "presets": {
+    "clean": {"mode": "video", "rows": [], "zoom": [1.015, 1.05], "shade": 0.38},
+    "hook": {
+      "mode": "video",
+      "rows": [{"line": 0, "effect": "words", "y": 716, "size": 97, "at": 0, "span": 0.68, "font": "m", "rise": 21}],
+      "zoom": [1.04, 1.16]
+    },
+    "punch": {
+      "mode": "video",
+      "rows": [{"line": 0, "effect": "words", "y": 716, "size": 122, "at": 0, "span": 0.5}],
+      "zoom": [1.13, 1.17]
+    },
+    "tag": {
+      "mode": "video",
+      "rows": [{"line": 0, "effect": "tag", "y": 731, "size": 104, "at": 0, "span": 0.36, "type": true}]
+    },
+    "headline": {
+      "mode": "video",
+      "rows": [
+        {"line": 0, "effect": "tag", "y": 654, "size": 74, "at": 0, "span": 0.26, "type": true},
+        {"line": 1, "effect": "words", "y": 756, "size": 100, "at": 0.32, "span": 0.42}
+      ]
+    },
+    "highlight": {
+      "mode": "video",
+      "rows": [
+        {"line": 0, "effect": "words", "y": 655, "size": 90, "at": 0, "span": 0.24},
+        {"line": 1, "effect": "words", "y": 755, "size": 91, "at": 0.43, "span": 0.25, "color": "yellow"}
+      ]
+    },
+    "montage": {
+      "mode": "video",
+      "rows": [
+        {"line": 0, "effect": "type", "y": 626, "size": 83, "at": 0, "span": 0.19},
+        {"line": 1, "effect": "strip", "y": 745, "size": 114, "at": 0.25, "span": 0.32}
+      ],
+      "zoom": [1.04, 1.095],
+      "focus": [0.5, 0.5],
+      "shade": 0.92
+    },
+    "underline": {
+      "mode": "video",
+      "rows": [{"line": 0, "effect": "underline", "y": 708, "size": 142, "at": 0, "span": 0.34, "font": "s"}]
+    },
+    "strike": {"mode": "video", "rows": [{"line": 0, "effect": "strike", "y": 800, "size": 110, "at": 0.07, "span": 0.3}]},
+    "stat": {
+      "mode": "video",
+      "rows": [
+        {
+          "line": 0,
+          "effect": "words",
+          "y": 318,
+          "size": 55,
+          "at": 0,
+          "span": 0.25,
+          "font": "m",
+          "color": "aqua",
+          "x": 492,
+          "width": 776
+        },
+        {
+          "line": 1,
+          "effect": "words",
+          "y": 477,
+          "size": 197,
+          "at": 0.32,
+          "span": 0.13,
+          "font": "h",
+          "x": 492,
+          "width": 776
+        },
+        {
+          "line": 2,
+          "effect": "words",
+          "y": 649,
+          "size": 158,
+          "at": 0.52,
+          "span": 0.12,
+          "font": "s",
+          "color": "lime",
+          "x": 492,
+          "width": 770
+        }
+      ],
+      "side": "left",
+      "shade": 0.42,
+      "focus": [0.67, 0.15]
+    },
+    "result": {
+      "mode": "video",
+      "rows": [
+        {"line": 0, "effect": "tag", "y": 643, "size": 70, "at": 0, "span": 0.2, "type": true},
+        {"line": 1, "effect": "words", "y": 737, "size": 91, "at": 0.24, "span": 0.22},
+        {
+          "line": 2,
+          "effect": "words",
+          "y": 866,
+          "size": 146,
+          "at": 0.64,
+          "span": 0.08,
+          "font": "i",
+          "color": "yellow"
+        }
+      ],
+      "zoom": [1.07, 1.185]
+    },
+    "cta": {
+      "mode": "video",
+      "rows": [
+        {"line": 0, "effect": "words", "y": 654, "size": 76, "at": 0, "span": 0.12},
+        {"line": 1, "effect": "tag", "y": 767, "size": 118, "at": 0.18, "span": 0.2, "type": true}
+      ],
+      "arrows": true,
+      "shade": 1
+    },
+    "chapter": {"mode": "chapter", "length": 3.9, "lines": 2},
+    "flow": {"mode": "flow", "length": 4.45, "lines": 7},
+    "phone": {"mode": "phone", "length": 4.1, "lines": 5},
+    "inbox": {"mode": "inbox", "length": 3.27, "lines": 4},
+    "locator": {"mode": "locator", "length": 2.4, "lines": 2}
+  },
+  "sounds": {
+    "hook": [[0.04, "tap"]],
+    "punch": [[0, "thud"]],
+    "headline": [[0, "keys"]],
+    "highlight": [[0.43, "tap"]],
+    "tag": [[0.01, "keys"]],
+    "montage": [[0, "thud"], [0.25, "keys"]],
+    "underline": [[0.34, "write"]],
+    "strike": [[0.37, "write"]],
+    "stat": [[0.32, "tap"]],
+    "result": [[0, "keys"], [0.64, "thud"]],
+    "cta": [[0.18, "thud"], [0.42, "tap"]],
+    "chapter": [[0.04, "paper"], [0.09, "keys"], [0.36, "keys"], [0.54, "keys"], [0.73, "write"]],
+    "flow": [
+      [0.04, "paper"],
+      [0.1, "paper"],
+      [0.16, "paper"],
+      [0.31, "write"],
+      [0.65, "sweep"],
+      [0.73, "pop"],
+      [0.8, "pop"],
+      [0.87, "pop"]
+    ],
+    "phone": [[0.11, "pop"], [0.17, "pop"], [0.23, "pop"], [0.29, "pop"], [0.35, "pop"], [0.61, "sweep"], [0.72, "pop"]],
+    "inbox": [[0.02, "pop"], [0.22, "pop"], [0.44, "pop"], [0.65, "pop"], [0.8, "tap"]],
+    "locator": [[0.18, "pop"], [0.45, "write"]]
+  }
+}

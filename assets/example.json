@@ -1,0 +1,74 @@
+{
+  "audio": {
+    "voice": 1,
+    "music": 0.64,
+    "fx": 0.97
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "preset": "hook",
+      "lines": [
+        "It starts with a question."
+      ],
+      "words": {
+        "0": [
+          0.07,
+          0.24,
+          0.49,
+          0.68,
+          0.84
+        ]
+      }
+    },
+    {
+      "start": 1.5,
+      "preset": "headline",
+      "lines": [
+        "THE PROBLEM",
+        "TOO MANY STEPS"
+      ]
+    },
+    {
+      "start": 3.6,
+      "preset": "flow",
+      "lines": [
+        "Scattered",
+        "NOTES",
+        "One",
+        "PROCESS",
+        "Ask",
+        "Review",
+        "Book"
+      ],
+      "burn": true
+    },
+    {
+      "start": 8,
+      "preset": "chapter",
+      "lines": [
+        "WHAT WOULD",
+        "MAKE IT EASIER?"
+      ],
+      "number": "01"
+    },
+    {
+      "start": 11.9,
+      "preset": "result",
+      "lines": [
+        "THE GOAL",
+        "ONE CLEAR",
+        "ANSWER."
+      ],
+      "defocus": true
+    },
+    {
+      "start": 14.8,
+      "preset": "cta",
+      "lines": [
+        "GET THE",
+        "GUIDE"
+      ]
+    }
+  ]
+}
