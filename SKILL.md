@@ -20,7 +20,7 @@ Load [the editorial craft & visual standards](references/editorial-craft.md) bef
 ### 1. Study the source and lock the timeline
 - Probe resolution, frame rate, duration, and audio RMS/peak with `ffprobe` and `ffmpeg volumedetect`.
 - Obtain word-level timestamps (e.g., local Whisper JSON) and verify names, phrasing, and pauses against the real audio.
-- Map each beat to one clear visual idea (hook, reframed talking-head typography, editorial question turn, 3D screen cutaway, minimalist vector diagram, climax payoff). Leave ordinary dialogue clean so emphasis lands.
+- Map each beat to one clear, bespoke visual metaphor (talking-head typography, editorial question turn, archival newspaper clipping, topic-matched 3D screen surface, kinetic graph-paper diagram, climax payoff). Keep **one cohesive visual DNA** across videos, but never recycle identical scene templates verbatim. Leave ordinary dialogue clean so emphasis lands.
 - Save the timeline plan (`edit.json`) and source attribution inside the project directory for targeted revisions.
 
 ### 2. Build assets and audio bed
