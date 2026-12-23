@@ -1,38 +1,44 @@
 ---
 name: galway-edit
 description: >-
-  Edit and render a narrated 16:9 talking-head, case study, or explainer in the saved Galway documentary style, headlessly with Python and FFmpeg. Use by default for similar horizontal video editing requests, including “edit kayak kemarin”, “gaya Galway”, “seperti Clip 1”, “gaya Raymond Chin”, and “edit non-GUI”. Respect a different style, vertical format, or native After Effects project when requested.
+  Edit and render narrated 16:9 talking-head, documentary, or explainer videos headlessly (no GUI), either via Python/FFmpeg or native Adobe After Effects 2024 (.aep + aerender MFR + GPU NVENC). Use for editorial docuvlog edits, Raymond Chin / Galway style cuts, 15fps kinetic typography over 30fps warm-graded footage, physical 3D RGB monitors, minimalist graph-paper vector explainers, and clean Before/After reels.
 ---
 
 # Galway Edit
 
-Deliver a finished video. Work locally without opening After Effects. Preserve the source, spoken language, full narration, camera changes, and ending unless the brief calls for cuts. Reuse the visual rhythm and sound palette. Derive every title, date, place, illustration, and timecode from the new material.
+Deliver a finished 1080p MP4 without opening After Effects GUI. Preserve the source video, spoken language, full narration, natural pauses, and ending unless the brief asks for cuts. Derive every headline, icon, chart, and timecode from the actual recording.
 
-## Find the story first
+## Choose the production engine
 
-1. Probe the source and listen to it. Inspect frames around camera changes, eye lines, hands, and screen content. Obtain a word-timed transcript, using an available local transcriber such as Whisper when needed. Check names and numbers against the audio. If a new reference is provided, use only the requested interval.
-2. Mark the opening claim, friction, concrete example, explanation and payoff where they exist. Choose one visual idea per beat. Let an expression or natural pause stand alone. Do not invent a call to action.
-3. Write a project-local JSON plan using [the preset guide](references/presets.md) and [example](assets/example.json). Read [the saved values](assets/galway.json) for precise timing or typography. Save the plan and asset credits with the project for later targeted revisions.
+1. **Fast Python + FFmpeg mode** (default when no `.aep` is requested): build `edit.json` from [the preset guide](references/presets.md) and render with `scripts/render.py`.
+2. **Native Headless After Effects 2024 mode** (when the user requests After Effects, an editable `.aep`, true 3D camera + shallow DOF, physical RGB LCD monitor precomps, or `ae-turbo-render`): follow [the AE 2024 headless workflow](references/ae-headless-workflow.md).
 
-## Recognisable details
+Load [the editorial craft & visual standards](references/editorial-craft.md) before designing scenes, typography, color grading, or audio mixes.
 
-- Begin on the speaker with a restrained push and a short sentence-case phrase appearing on the spoken words. Land the first important verb or noun in heavier type. Keep captions below eyes and mouth.
-- Use small white text on red to introduce a thought, larger white type to finish it, and yellow for the decisive phrase. Let the red bar trail the letters. Position the three-style statistic opposite the face. Keep ordinary dialogue free of persistent decorations.
-- Alternate the studio with relevant, cleared cutaways. Keep a single heading stationary over two or three fast changes of footage. A run of roughly 0.7–1.1 seconds per shot works well for successive verbs. Leave room to read the last state. Use a warm light leak at a genuine change of idea.
-- Explain an abstract change by moving the same objects from one state into the next. Use warm paper, thin ink outlines, hand-drawn red marks and checks. Use the dark pinned typewriter card for a real chapter turn. Label simulated communications as illustrations. Keep the recorder's own screen footage when it is central to the story.
-- Let dialogue lead. Keep the original synth bed low and sync a few taps, paper swipes or keystrokes to visible actions. Reduce or mute the generated bed when music is already present.
+## Workflow
 
-## Render, review, refine
+### 1. Study the source and lock the timeline
+- Probe resolution, frame rate, duration, and audio RMS/peak with `ffprobe` and `ffmpeg volumedetect`.
+- Obtain word-level timestamps (e.g., local Whisper JSON) and verify names, phrasing, and pauses against the real audio.
+- Map each beat to one clear visual idea (hook, reframed talking-head typography, editorial question turn, 3D screen cutaway, minimalist vector diagram, climax payoff). Leave ordinary dialogue clean so emphasis lands.
+- Save the timeline plan (`edit.json`) and source attribution inside the project directory for targeted revisions.
 
-Use Python 3.12 with FFmpeg and ffprobe on PATH. Resolve the paths below from this skill directory. Prefer the existing isolated environment at `~/.codex/venvs/galway-edit` if installed. Otherwise create a project-local venv and install `scripts/requirements.txt`. Use that interpreter for every command.
+### 2. Build assets and audio bed
+- Generate reusable high-resolution editorial plates (`rc_graph_paper.png`, `lcd_rgb_triad_1920x1080.png`) with `scripts/generate_assets.py`.
+- Mix speech-ducked BGM and curated vintage foley into a 48 kHz stereo bed with `scripts/mix_audio_bed.py`, or configure `"audio"` in `edit.json`. Keep active dialogue clearly leading (~11–13 dB above BGM during speech; target final mix around −20 to −16 LUFS and true peak below −1.0 dBTP).
 
-```sh
-python scripts/render.py source.mp4 edit.json draft.mp4 --width 960
-python scripts/audit.py source.mp4 edit.json draft.mp4 review-draft
-python scripts/render.py source.mp4 edit.json final.mp4
-python scripts/audit.py source.mp4 edit.json final.mp4 review-final
-```
+### 3. Build, slice-QA, and render
+- **Python mode:**
+  ```sh
+  python scripts/render.py source.mp4 edit.json draft.mp4 --width 960
+  python scripts/audit.py source.mp4 edit.json draft.mp4 review-draft
+  python scripts/render.py source.mp4 edit.json final.mp4
+  ```
+- **Native AE 2024 headless mode:** write a BOM-less ES3 ExtendScript builder, generate `.aep` via `AfterFX.com -noui -r <script.jsx>`, render **short 45–100 frame QA slices** of complex scenes first (`~17–25s` each), visually inspect contact strips, fix every framing/cadence/effect issue, and only then run the full 1080p render (`aerender.exe -mfr ON 100` + GPU `h264_nvenc`, capped `<20 MB` when sharing online).
 
-Supply full project paths when working from another directory. Use fresh output names. The renderer targets a square-pixel, constant-frame-rate 16:9 master and defaults to 1920 × 1080. Prepare a separate compatible master if needed and keep the original intact.
-
-Review actual decoded frames at full and small sizes. Listen across the start, scene joins and end. Inspect the middle of text wipes and peak blur as well as the settled frame. Check illustration labels, headroom, legibility, sync and peaks. Aim around −16 LUFS with true peak below −1 dBTP for spoken web video. Treat weak waveform correlations as prompts to listen. Refine the specific beats that need work, rerender and verify the final export. Deliver the MP4 and state any unverified limitations.
+### 4. Verify decoded output before delivery
+Run `scripts/verify_render.py` and visually inspect actual decoded frames (never trust logs alone):
+- Check multi-frame motion strips mid-transition (not only settled frames) for clipping, overlap, haloing, or detached overlays.
+- When mixing `15 fps` kinetic text over smooth `29.97/30 fps` footage, verify empirically that the text region steps on-2s while the speaker region updates every frame.
+- Confirm `ffprobe` stream specs (`1920x1080`, constant CFR matching source, `AAC 48 kHz stereo`), file size budget, and `volumedetect` peak below `-1.0 dB`.
+- If a Before/After showcase or discreet studio corner watermark is requested, render the minimal `9:16` white comparison with `scripts/make_before_after.py`.
