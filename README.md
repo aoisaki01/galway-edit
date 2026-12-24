@@ -56,3 +56,4 @@ py -3.12 -m venv $venv
 - [references/ae-headless-workflow.md](references/ae-headless-workflow.md) — verified AE 2024 headless CLI flags, effect matchNames, on-2s expression trick, 3D camera & tilt-shift focus rules, and MFR + NVENC rendering
 - [references/editorial-craft.md](references/editorial-craft.md) — warm color grading, pure-vertical kinetic text rules, zero-badge dark aesthetic, bespoke scene archetypes, double-BGM prevention, and anti-slop standards
 - [references/presets.md](references/presets.md) — JSON timeline presets for the Python renderer
+- [examples/hydrogen_pricing_power/](examples/hydrogen_pricing_power/README.md) — complete reproducible Hydrogen Director reference blueprint (`.jsx` + `edit.json`)

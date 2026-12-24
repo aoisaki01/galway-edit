@@ -89,10 +89,11 @@ Pick **2–3 distinct visual archetypes** per video directly from what the speak
 
 | What the Speaker Says | Bespoke Visual Archetype to Build | Surface Polarity |
 |---|---|---|
-| **Size / Ratio / Asymmetry** (*"325k customers vs biggest net profit"*) | **Proportional Horizontal Bar Ledger** — full-width crimson bar stacked above a tiny dark-ink bar + Multiply yellow Stabilo + axis scale ticks | Light Archival Cream |
-| **Real-World Proof, Brand Story, Historical Quote, or News Stat** (*"Buffett bought See's Candies & raised prices"*) | **Real Web Article Screenshot + 3D Optical Blur + DOM-Measured Stabilo** (see §4) | Warm-Tinted Real Newsprint/Web |
+| **Mass Crowd vs Elite Margin** (*"Gak mau 1 juta user vs Bloomberg 325k"*) | **2-Column Broadsheet Density Comparison** — dense `5x12` ink-dot grid inside a SINGLE Shape Layer (slashed in crimson) vs towering vertical crimson profit pillar + yellow Stabilo | Light Archival Cream |
+| **Size / Ratio / Asymmetry** (*"Smallest customers vs biggest net profit"*) | **Proportional Horizontal Bar Ledger** — full-width crimson bar stacked above a tiny dark-ink bar + Multiply yellow Stabilo + axis scale ticks | Light Archival Cream |
+| **Real-World Proof, Brand Story, Historical Quote, or Revenue Chart** (*"Buffett bought See's Candies / raised prices every year"*) | **Real Web Article Screenshot + 3D Optical Blur + DOM-Measured Stabilo** (or headline → `0.24s` vertical snap onto real growth chart! See §4) | Warm-Tinted Real Newsprint/Web |
 | **Vicious Cycle / Repeating Trap** (*"School → Job → Trade Time → Repeat"*) | **4-Node Closed-Loop Circuit Diagram** with directional ink/crimson arrows + Stabilo on the trap node | Light Archival Cream |
-| **2-Axis Decision / Comparison** (*"Steve Jobs 2x2 Matrix"*) | **Archival 2x2 Matrix or Broadsheet Density Comparison** | Light Archival Cream |
+| **2-Axis Decision / Hierarchy** (*"Operasional / Volume / Pricing"*) | **Side-by-Side Feathered Right Panel Stack** (`Mask ADD` `#0E0B09` at `x=1130..2040`, `Feather=[250,0]`, `HOLD 94%`) with muted `01/02` and glowing `#FFF22F` `03` hero at `x=1175` | Warm Dark Studio |
 | **Formula / Technical / System Metric** (*"Time → Money" / CLI / Terminal*) | **Zero-Badge Physical 3D RGB LCD Monitor** (dark obsidian glass + thin frame + corner L-brackets + RGB subpixel triad, NO red pill badges) | Dark Warm Obsidian |
 | **Closing Thesis / Mic-Drop** (*"Pricing Power." / "Formula Lu Salah."*) | **Zero-Badge Warm Obsidian Verdict Card** (`3–4s` max; thin frame + corner brackets + hero + rough crimson wavy brush + gold serif proof line) | Dark Warm Obsidian |
 
@@ -127,14 +128,16 @@ For an interior quote paragraph, use `--scroll-to-text "key substring"` so Playw
 4. Add subtle physical LCD screen sheen: `lcd_rgb_triad_1920x1080.png` scaled `[134, 134]`, `BlendingMode.MULTIPLY`, **`Opacity = 18%`** (never `56%+` on light web pages, or text turns murky).
 
 ### Step 3: Film in Main Comp with 3D Optical Blur + Golden Middle-Ground Camera
-1. Add a dark backdrop solid `#14100C` behind the 3D web layer.
+1. **Match backdrop color cleanly:** behind light web pages, add warm editorial paper solid `#F6F0E3` (not dark `#14100C` if panning near top `y=0`, so zero black gap ever shows above the header; use `#14100C` only when zoomed deep inside dark margins).
 2. Place the `2560x1440` precomp as `threeDLayer = true`, `motionBlur = true`.
 3. **Lock 3D rotation STATIC (ZERO rotation keyframes!):**
-   - Web #1: `X = 11.5`, `Y = -7.5`, `Z = -1.0`.
-   - Web #2 (opposite tilt for fresh visual angle): `X = 14.5`, `Y = 5.5`, `Z = 0.8`.
-4. **Macro framing math (`Zoom = 1866`, Camera at `[960, 540, -1866]`):**
-   - Headline + photo (`~1.35×` zoom): `Position.Z = -465 → -510`, `Focus Distance = 1401 → 1356` (`LINEAR`), `Aperture = 215`.
-   - Tight serif quote (`~1.57×` zoom): `Position.Z = -660 → -720`, `Focus Distance = 1206 → 1146` (`LINEAR`), `Aperture = 235`.
+   - Web #1: `X = 11.5`, `Y = -6.0..-7.5`, `Z = -0.8..-1.0`.
+   - Web #2 (opposite tilt for fresh visual angle): `X = 11.0..14.0`, `Y = +4.2..+5.5`, `Z = +0.6..+0.8`.
+4. **Symmetric Centering & Macro Framing Math (`Zoom = 1866`, Camera at `[960, 540, -1866]`):**
+   - Always set `Anchor Point.X = Math.round((spanLeft + spanRight) / 2)` from `boxes.json` (e.g., if article text spans `x=304..2222`, center strictly at `1260`, never visually guess `1185` or the right edge will clip!).
+   - Wide full-column article + chart margins (`~1900px` span): `Position.Z = +100 → +60`, `Focus Distance = 1966 → 1926` (`LINEAR`), `Aperture = 225`.
+   - Medium editorial column (`Wikipedia` / `Blog`, `~1.35×`): `Position.Z = -340 → -580`, `Focus Distance = 1526 → 1286` (`LINEAR`), `Aperture = 220–225`.
+   - Tight serif macro quote (`~1.57×`): `Position.Z = -660 → -720`, `Focus Distance = 1206 → 1146` (`LINEAR`), `Aperture = 235`.
    - Formula: **`Focus Distance(t) = 1866 + Layer.Position.Z(t)`** — keeps the focal plane 100% locked onto the active text line!
 5. **Living Micro-Movement (Anchor Point + Subtle Breath ONLY):**
    - Gentle `LINEAR` `30–42px` horizontal reading drift in `Anchor Point` during each beat + subtle `wiggle(0.45, 3.5)` on `cam.Position`.
