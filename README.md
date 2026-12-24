@@ -3,7 +3,7 @@
 Headless documentary & editorial talking-head video editing skill for coding agents (Antigravity, Codex, Claude Code). Supports **two 100% non-GUI production paths**:
 
 1. **Fast Python + FFmpeg renderer** — 17 visual presets, stereo score, timed SFX, and automated visual/audio auditing with zero After Effects installation required.
-2. **Native Headless Adobe After Effects 2024 workflow** — builds editable `.aep` projects via `AfterFX.com -noui -r`, renders fast via `aerender.exe` Multi-Frame Rendering + GPU NVENC (`<20 MB` 1080p MP4 in ~4 minutes), and enforces verified visual craft: warm tungsten color grading, true on-2s `15 fps` kinetic text over smooth `29.97 fps` video, physical 3D RGB LCD monitor precomps, minimalist archival graph-paper vector explainers, and speech-ducked BGM + curated vintage foley.
+2. **Native Headless Adobe After Effects 2024 workflow** — builds editable `.aep` projects via `AfterFX.com -noui -r`, renders fast via `aerender.exe` Multi-Frame Rendering + GPU NVENC (`<20 MB` 1080p MP4 in ~3–4.5 minutes), and enforces deterministic editorial craft: warm tungsten color grading, true on-2s (`12/15 fps`) pure-vertical kinetic text over smooth `24/30 fps` video, **real web-article 3D optical blur + DOM-measured Stabilo highlights**, zero-badge Warm Obsidian verdict cards, proportional archival bar ledgers, physical 3D RGB monitors, and single-BGM + curated vintage foley audio.
 
 ## Install
 
@@ -33,9 +33,13 @@ py -3.12 -m venv $venv
   ```powershell
   & "$venv/Scripts/python.exe" "$skill/scripts/generate_assets.py" ./ae_native
   ```
-- **Mix speech-ducked BGM + curated vintage foley bed:**
+- **Capture clean `2560x1440` public web article screenshot + exact DOM Stabilo boxes:**
   ```powershell
-  & "$venv/Scripts/python.exe" "$skill/scripts/mix_audio_bed.py" source.mp4 edit.json ./sfx ./ae_native/bed_clean.wav --bgm ./sfx/bgm-default.wav --voice-boost-db 8
+  python "$skill/scripts/capture_web_article.py" "https://..." --out-img ./ae_native/web_plate.png --out-boxes ./ae_native/boxes.json --scroll-to-text "key quote" --phrases "key quote"
+  ```
+- **Mix speech-ducked BGM + curated vintage foley bed (pass `--no-bgm` if source already has music):**
+  ```powershell
+  & "$venv/Scripts/python.exe" "$skill/scripts/mix_audio_bed.py" source.mp4 edit.json ./sfx ./ae_native/bed_clean.wav --bgm ./sfx/bgm-default.wav --voice-boost-db 4.5
   ```
 - **Verify rendered MP4 (ffprobe, loudness, contact sheet, 15fps vs 30fps cadence):**
   ```powershell
@@ -48,6 +52,7 @@ py -3.12 -m venv $venv
 
 ## Docs & references
 - [SKILL.md](SKILL.md) — main agent workflow & decision router
-- [references/ae-headless-workflow.md](references/ae-headless-workflow.md) — verified AE 2024 headless CLI flags, effect matchNames, 15fps expression trick, 3D camera rules, and MFR + NVENC rendering
-- [references/editorial-craft.md](references/editorial-craft.md) — warm color grading, pure-vertical kinetic text rules, modern RC scene archetypes, audio curation, and anti-slop standards
+- [references/scene-director-playbook.md](references/scene-director-playbook.md) — deterministic color palette, headless-safe grade tables, exact speed-graph numbers, ideation decision tree, 3D web article + Stabilo blueprint, and 10-point fail-safe gate
+- [references/ae-headless-workflow.md](references/ae-headless-workflow.md) — verified AE 2024 headless CLI flags, effect matchNames, on-2s expression trick, 3D camera & tilt-shift focus rules, and MFR + NVENC rendering
+- [references/editorial-craft.md](references/editorial-craft.md) — warm color grading, pure-vertical kinetic text rules, zero-badge dark aesthetic, bespoke scene archetypes, double-BGM prevention, and anti-slop standards
 - [references/presets.md](references/presets.md) — JSON timeline presets for the Python renderer

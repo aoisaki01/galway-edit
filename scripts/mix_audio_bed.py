@@ -84,7 +84,8 @@ def main() -> None:
     ap.add_argument("plan", type=Path, help="edit.json containing top-level 'sounds' cues.")
     ap.add_argument("sfx_dir", type=Path, help="Folder containing foley WAV files.")
     ap.add_argument("output", type=Path, help="Destination 24-bit stereo WAV path.")
-    ap.add_argument("--bgm", type=Path, required=True, help="Background music WAV path (e.g. bgm-default.wav).")
+    ap.add_argument("--bgm", type=Path, default=None, help="Background music WAV path (e.g. bgm-default.wav). Omit or pass --no-bgm when source already has BGM.")
+    ap.add_argument("--no-bgm", action="store_true", help="Skip BGM and render curated vintage SFX only (use when source video already has baked-in BGM).")
     ap.add_argument("--voice-boost-db", type=float, default=8.0, help="Expected dB lift applied to source voice in AE.")
     ap.add_argument("--fx-gain", type=float, default=1.45, help="Linear gain multiplier for foley cues.")
     args = ap.parse_args()
@@ -103,33 +104,39 @@ def main() -> None:
     hop = SR // 100
     v_pad = np.pad(v_mono, (0, (-n_samples) % hop))
     rms_100 = np.sqrt(np.mean(v_pad.reshape(-1, hop) ** 2, axis=1) + 1e-12)
+    p10_db = 20 * math.log10(float(np.percentile(rms_100, 10)) + 1e-12)
     active_rms = float(np.percentile(rms_100, 75))
     boosted_active_db = 20 * math.log10(active_rms) + args.voice_boost_db
 
-    bgm, bsr = sf.read(str(args.bgm), dtype="float32")
-    if bgm.ndim == 1:
-        bgm = np.stack([bgm, bgm], axis=1)
-    bgm = _resample(bgm[:, :2], bsr)
-    if len(bgm) < n_samples:
-        bgm = np.tile(bgm, (n_samples // len(bgm) + 1, 1))
-    bgm = bgm[:n_samples].copy()
-    bgm_rms = float(np.sqrt(np.mean(bgm ** 2) + 1e-12))
+    if args.no_bgm or args.bgm is None:
+        buf = np.zeros((n_samples, 2), dtype=np.float32)
+    else:
+        if p10_db > -38.0:
+            print(f"WARNING: Source noise floor p10={p10_db:.1f} dBFS (> -38 dB) -> source likely already has baked-in BGM! Consider --no-bgm.")
+        bgm, bsr = sf.read(str(args.bgm), dtype="float32")
+        if bgm.ndim == 1:
+            bgm = np.stack([bgm, bgm], axis=1)
+        bgm = _resample(bgm[:, :2], bsr)
+        if len(bgm) < n_samples:
+            bgm = np.tile(bgm, (n_samples // len(bgm) + 1, 1))
+        bgm = bgm[:n_samples].copy()
+        bgm_rms = float(np.sqrt(np.mean(bgm ** 2) + 1e-12))
 
-    # Duck BGM ~11.5 dB below boosted active speech, rise ~4 dB in pauses
-    duck_target_db = boosted_active_db - 11.5
-    base_target_db = boosted_active_db - 7.5
-    duck_gain = (10 ** (duck_target_db / 20.0)) / bgm_rms
-    base_gain = (10 ** (base_target_db / 20.0)) / bgm_rms
+        # Duck BGM ~11.5 dB below boosted active speech, rise ~4 dB in pauses
+        duck_target_db = boosted_active_db - 11.5
+        base_target_db = boosted_active_db - 7.5
+        duck_gain = (10 ** (duck_target_db / 20.0)) / bgm_rms
+        base_gain = (10 ** (base_target_db / 20.0)) / bgm_rms
 
-    peak_env = maximum_filter1d(rms_100, size=18)
-    speech_active = np.clip((peak_env - active_rms * 0.22) / (active_rms * 0.55), 0.0, 1.0)
-    smooth_speech = uniform_filter1d(speech_active, size=35)
-    env_100 = base_gain * (1.0 - smooth_speech) + duck_gain * smooth_speech
-    env = np.interp(np.arange(n_samples, dtype=np.float32), np.linspace(0, n_samples - 1, len(env_100)), env_100).astype(np.float32)
+        peak_env = maximum_filter1d(rms_100, size=18)
+        speech_active = np.clip((peak_env - active_rms * 0.22) / (active_rms * 0.55), 0.0, 1.0)
+        smooth_speech = uniform_filter1d(speech_active, size=35)
+        env_100 = base_gain * (1.0 - smooth_speech) + duck_gain * smooth_speech
+        env = np.interp(np.arange(n_samples, dtype=np.float32), np.linspace(0, n_samples - 1, len(env_100)), env_100).astype(np.float32)
 
-    t = np.arange(n_samples, dtype=np.float32) / SR
-    fade = np.clip(np.minimum(t / 0.40, (dur - t) / 1.15), 0.0, 1.0)
-    buf = bgm * (env * fade)[:, None]
+        t = np.arange(n_samples, dtype=np.float32) / SR
+        fade = np.clip(np.minimum(t / 0.40, (dur - t) / 1.15), 0.0, 1.0)
+        buf = bgm * (env * fade)[:, None]
 
     plan = json.loads(args.plan.read_text(encoding="utf-8-sig"))
     cues = sorted(plan.get("sounds", []))

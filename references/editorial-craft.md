@@ -1,45 +1,39 @@
 # Editorial Craft, Modern RC Style & Anti-Slop Standards
 
-Distilled from iterative studio QA on talking-head documentary and explainer cuts. Prefer restrained, legible, purposeful graphics over busy overlays.
+Distilled from iterative studio QA on talking-head documentary and explainer cuts. Prefer restrained, legible, purposeful graphics over busy overlays. For exact copy-paste hex tables, speed-graph numbers, ideation routing, and the 3D Web Article + Stabilo blueprint, load [the scene director playbook](scene-director-playbook.md).
 
 ## 1. Color grading & studio look
 
-- **Warm tungsten default:** replace cold grey desaturation (`Master Saturation -30`) with a subtle natural saturation (`-10`) plus warm amber midtones/highlights (`ADBE Color Balance 2` Shadow `+4/+1/-6`, Midtone `+11/+4/-12`, Highlight `+15/+7/-14`, Preserve Luminosity ON; `ADBE Photo Filter` `#EC8A00` Warming 85 at `16%`).
-- **Seamless reframing without roto halos:** when shifting a studio talking-head left for side-by-side typography, prefer shifting the genuine studio footage directly with a wide soft feathered mask (`240px` horizontal feather) into a color-matched warm radial backdrop (`#32271D -> #0E0B09`). This avoids moving-hand matte halos completely.
+- **Warm tungsten default (headless-safe):** never use `ADBE Lumetri` in `-noui` mode. Replace cold grey desaturation (`Master Saturation -30`) with subtle natural saturation (`-10` bright studio / `-6` moody dark studio) plus warm amber `ADBE Color Balance 2` (`Shadow +4/+1/-6`, `Midtone +10/+4/-11`, `Highlight +14/+6/-13`, Preserve Luminosity ON) and `ADBE Photo Filter` `#EC8A00` Warming 85 at `14–16%`. On moody dark podcast studios, lift gently first with `ADBE Brightness & Contrast 2` (`Brightness +8`, `Contrast +10`).
+- **Seamless reframing without roto halos:** when shifting a studio talking-head left for side-by-side typography, shift the genuine studio footage directly with a wide soft feathered mask (`240px` horizontal feather) into a color-matched warm radial backdrop (`#32271D -> #0E0B09`). This avoids moving-hand matte halos completely.
 
 ## 2. Kinetic typography discipline
 
 - **Pure vertical motion:** animate talking-head captions and stacked editorial headlines using **bottom-to-top `Position` only** (zero `Scale` bounce, zero horizontal X drift) paired with a crisp `0.06s` opacity fade.
-- **Fast pacing:** word pops should land in `0.13s` (at 30 fps) or `0.19s` (at 15 fps on-2s); headline bars and red underlines should complete in `0.18–0.22s`. Sluggish `0.35s+` eases feel stiff and lag behind speech.
-- **Selective on-2s cadence:** lock kinetic text layers, editorial question cards, monitor UI, and minimalist vector explainers to exact on-2s (`15 fps` on `29.97/30 fps` timelines, `12 fps` on `24 fps` timelines to avoid 3:2 judder) while keeping talking-head video and 3D camera motion smooth at full frame rate.
-- **Hierarchy:** mix weight, size, and serif/sans contrast (e.g., clean light sans kicker + massive bold uppercase white with soft glow + warm gold italic serif payoff) rather than adding boxes, grids, or decorative labels behind the speaker.
+- **Fast pacing:** word pops should land in `0.21s` (at `12 fps` on-2s over `24 fps` footage) or `0.19s` (at `15 fps` on-2s over `30 fps` footage); headline bars and red underlines should complete in `0.18–0.35s`. Sluggish `0.40s+` eases lag behind speech.
+- **Exact measurement only:** always measure text bounding boxes, word spacing, Stabilo widths, and crimson underlines via `sourceRectAtTime(t, false)` in AE (never estimate width by `string.length * fontSize`).
+- **Selective on-2s cadence:** lock kinetic text layers, editorial cards, and minimalist diagrams to exact on-2s (`12 fps` on `24 fps` timelines, `15 fps` on `29.97/30 fps` timelines to avoid 3:2 judder) while keeping talking-head video and 3D camera motion smooth at full frame rate.
+- **Hierarchy:** mix weight, size, and serif/sans contrast (clean sans kicker + massive bold uppercase white with soft glow + warm gold `Georgia-Italic` payoff) rather than adding boxes, pills, or decorative labels behind the speaker.
 
-## 3. Visual cohesion without template repetition
+## 3. Visual cohesion without template repetition (Zero-Badge Dark Aesthetic)
 
-- **One visual DNA, bespoke compositions:** Keep ONE cohesive editorial style across projects (warm tungsten grade, archival cream/obsidian palette, `#261414` ink + `#D61922` crimson + Multiply Stabilo yellow `#FFF22F` accents, selective on-2s motion over smooth video), but **NEVER recycle identical scene templates across different videos**.
-- **Derive visual metaphors from the actual script beat:** Do not clone a previous project's browser dashboard, 4-circle feed, or 3-card + 5-people row verbatim. Vary composition, polarity (light archival paper vs dark obsidian UI), and kinetic mechanics to fit the exact point being spoken.
-- **Example compositions sharing the same editorial DNA:**
-  1. **Side-by-Side Glowing Stacked Typography (Talking Head):**
-     - Speaker framed cleanly left with soft right-edge shade/feather into warm obsidian studio space.
-     - Right column: on-2s pure vertical pop-in stack — light sans kicker (`#F2EAD8`), massive bold white focal word (`#FFFBF2` + soft glow), italic gold serif payoff (`Georgia-Italic` `#F5D94E`).
-  2. **Warm Obsidian Editorial Question / Chapter Card:**
-     - Warm radial spotlight (`#231B15 -> #0B0908`), thin archival border frame (`18%` opacity) with crisp corner L-brackets (`52%`), minimal corner metadata, centered glowing crimson badge (`#D61922`), stacked bold ivory + italic gold question, rough-edged crimson brush underline (`ADBE Roughen Edges` `Border 2.2`, `Scale 24`), gentle `100% -> 104%` drift.
-  3. **Archival Broadsheet Newspaper Clipping & Density Comparison:**
-     - Warm newsprint canvas (`#F2ECE0`), double masthead rules, crisp serif/bold front-page headline with `Multiply` yellow Stabilo sweep (`#FFF22F`), hand-drawn crimson spike curve (`ADBE Vector Filter - Trim` + `ADBE Roughen Edges`), and a smooth whip-pan down to a lower broadsheet section (e.g., side-by-side silhouette density comparison).
-  4. **Physical 3D RGB LCD Monitor Precomp (Vary the UI Surface):**
-     - Match the screen interface to the topic (e.g., dark matte-obsidian `#0E1117` AI CLI/terminal with live typewriter prompt, mint throughput meter, cascading `[OK]`/`[!!]` logs, and crimson warning stamp — or a light editorial data sheet) rather than repeating the same feed layout.
-     - Multiply a calibrated RGB subpixel triad PNG (`scripts/generate_assets.py`; `100%` on light UI, `~74%` on dark UI so text contrast stays crisp) + subtle phosphor bloom *inside* the on-2s precomp, then tilt in 3D inside the main comp filmed by a full-fps 3D camera with shallow DOF (`Aperture ~62–68`) and rack-focus entry blur (`32 -> 0`). Keep core UI inside a safe center box (`~x=220..1700, y=135..945`) so 3D zoom never clips edges.
-  5. **Minimalist Archival Graph-Paper Kinetic Diagrams:**
-     - Warm archival graph paper (`rc_graph_paper.png` via `scripts/generate_assets.py`) with strict 3-color vector ink (`#261414` espresso, `#D61922` crimson, `#F5F4F0` cream + muted slate/grey).
-     - Vary structure per topic: e.g., **full-width horizontal kinetic meter rows** (advancing time track + spinning minimalist clock, physically draining savings bar + `LOW` stamp, salary bar colliding with a hard vertical crimson wall + `= 0%`) instead of always repeating identical rounded cards and character rows.
+- **One visual DNA, bespoke compositions:** Keep ONE cohesive editorial style across projects (warm tungsten grade, archival cream `#F3EFE6` & warm obsidian `#0E0B09` polarity, `#261414` espresso ink + `#D61922` crimson + Multiply Stabilo yellow `#FFF22F` + warm gold `#F5D94E`, selective on-2s motion over smooth video), but **NEVER recycle identical scene templates across different videos**.
+- **STRICT ZERO-BADGE DARK RULE:** On ALL dark-background scenes (Warm Obsidian verdict cards, dark 3D RGB LCD monitors, dark chapter cards), **NEVER add solid red pill badges, rounded red tags, or solid red rectangular footer banners**. Use pure typography, thin `#3A312A` archival borders, `#9E9180` corner L-brackets, hairlines, and rough-edged crimson wavy brush strokes (`ADBE Roughen Edges`) instead.
+- **Anti-boredom rule (`<= 4–6s` per static visual beat):** Never hold a static dark text slide for `10–12s`. Split longer case studies into rhythmic beats combining real web articles, live podcast reaction/wide 2-shot cutaways, and snappy vertical scroll transitions.
+- **Proven bespoke visual archetypes sharing one DNA:**
+  1. **Real Web Article Screenshot + 3D Optical Blur + DOM Stabilo (`scripts/capture_web_article.py`):** Capture authentic `2560x1440` public articles (headline + real photo, or serif quote paragraphs), tint warmly (`#F8F1E1` Multiply `46–48%`), add DOM-measured Multiply yellow Stabilo + subtle `18%` RGB screen texture, and film with a static-rotation 3D camera (`Aperture 215–235`) + feathered tilt-shift focus band + living micro-drift (`30–42px` + `wiggle(0.45, 3.5)`) + crisp `0.18–0.24s` vertical Position snaps.
+  2. **Proportional Horizontal Bar Ledger (Archival Cream):** Full-width crimson bar stacked above a tiny espresso ink bar with Multiply yellow Stabilo callout and scale ticks (`0` → `325K` → `1M+`) to visualize massive ratio asymmetry at a glance.
+  3. **Archival 4-Node Closed-Loop Circuit / 2x2 Matrix / Broadsheet:** Clean ink-outlined diagrams over `rc_graph_paper.png` (`Multiply` `52%`) with animated Trim Paths arrows, Multiply Stabilo on the focal node, and crimson verdict underline.
+  4. **Zero-Badge Physical 3D RGB LCD Monitor:** Dark `#0B0908` glass with thin archival frame + corner L-brackets, `lcd_rgb_triad_1920x1080.png` (`Multiply` `56–74%` on dark UI) + subtle warm phosphor bloom, filmed by a 3D camera with shallow DOF.
+  5. **Zero-Badge Warm Obsidian Verdict Card (`3–4s` closing mic-drop):** `#0E0B09` canvas, thin border + corner L-brackets, plain corner metadata (no pill!), kicker + bold white hero + rough crimson wavy brush underline + gold `Georgia-Italic` payoff, gentle `100% -> 104%` drift.
 
-## 4. Audio curation & broadcast loudness
+## 4. Audio curation, double-BGM prevention & broadcast loudness
 
-- **BGM mixing:** duck real BGM (e.g., `bgm-default.wav`) reactively from the actual voice RMS envelope so music sits ~`11–13 dB` below active speech and rises smoothly ~`4 dB` during pauses, with `0.40s` fade-in and `1.15s` fade-out.
-- **Curated vintage docuvlog foley:** keep tactile, warm foley (`camera.wav`, low-passed brushed soft `scroll`, `click`, `paper`, `pencil`, `marker`, `whoosh`, `type`, `keys`, `burn`). Avoid harsh mechanical `shutter.wav`, clicking `scroll_burst.wav`, and heavy cinematic `hit.wav`/`slash.wav` impacts.
-- **Voice lift & safety:** measure raw source voice RMS/peak first. Quiet talking-head recordings (~`-30 dBFS`) should be lifted cleanly (e.g., `+8 dB` AE Audio Levels) so the final mixed master lands around `-21` to `-16 dB` mean volume with true peak strictly below `-1.0 dB`.
+- **Mandatory source-BGM check:** Before adding `bgm-default.wav`, inspect the 10th-percentile RMS noise floor (`p10`) of `source.mp4`. If `p10 > -38 dBFS`, the source video **already contains baked-in music** — pass `--no-bgm` to `scripts/mix_audio_bed.py` so only curated vintage SFX are layered (never stack 2 BGMs!). If `p10 <= -42 dBFS` (clean dry studio/podcast voice), duck `bgm-default.wav` ~`11.5 dB` below active speech and rise `~4 dB` in pauses.
+- **Curated vintage docuvlog foley:** keep warm, tactile foley (`camera.wav`, low-passed brushed soft `scroll`, `click`, `paper`, `pencil`, `marker`, `whoosh`, `type`, `keys`, `burn`). **BANNED:** harsh `shutter.wav`, clicking `scroll_burst.wav`, and heavy `hit.wav`/`slash.wav`.
+- **Voice lift & broadcast true-peak lock:** boost quiet dry podcasts cleanly in AE (e.g., `+4.5 dB` to `+8 dB`) so mean volume lands between `-21` and `-16 dB`. After NVENC encode, run a single lossless-video limiter pass (`-c:v copy -af "alimiter=limit=0.82:level=disabled:attack=0.5:release=50"`) so true peak stays strictly below `-1.0 dB` (typically `-1.4` to `-1.8 dB`).
 
 ## 5. Watermarks & Before/After showcases
 
-- **Studio corner watermark:** place a discreet lowercase bold wordmark in the bottom-right corner (`~30px`, warm white `#FFFDF8` at `74–80%` opacity with subtle dark drop shadow, `~52px` right / `~40px` bottom margin) and hide cleanly during the final fade to black.
-- **Minimal Before/After comparison (`scripts/make_before_after.py`):** avoid busy dark dashboards, neon borders, pill badges, or progress bars. Use a pure `#FFFFFF` `9:16` (`1080x1920`) vertical canvas: plain bold black `After` above a larger rounded-corner `16:9` card (`1012x569`, soft neutral shadow), plain bold black `Before` above a smaller rounded-corner `16:9` card (`796x448`, soft neutral shadow), and a single clean credit/model line underneath.
+- **Studio corner watermark:** place a discreet lowercase bold wordmark in the bottom-right corner (`30px`, `#FFFDF8` at `74%` opacity with drop shadow `195 / 2 / 8`, `54px` right / `42px` bottom margin) and hide cleanly `0.30s` before final fade to black.
+- **Minimal Before/After comparison (`scripts/make_before_after.py`):** pure `#FFFFFF` `9:16` (`1080x1920`) vertical canvas: plain bold black `After` above a larger rounded `16:9` card (`1012x569`, soft neutral shadow), plain bold black `Before` above a smaller `16:9` card (`796x448`), and one clean credit/model line underneath.
